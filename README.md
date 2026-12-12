@@ -45,7 +45,9 @@
 
 * 上面标注了 **可以修改** 字样的文件都可以直接修改
 * 如果汉字的拼音不需要修改，只是调整第一个读音的话，可以直接修改 `kMandarin_8105.txt` 这个文件
-* 执行 `merge_unihan` 命令可以按照合并规则生成最新的 `pinyin.txt` 文件
+* 修改后，在仓库根目录执行 `make merge_unihan`，按合并规则重新生成 `pinyin.txt`。默认使用 Python 3（`python3`）。
+  * 合并前会调用 ripgrep（`rg`）检查异常字符。如果没有安装 ripgrep，`make` 会报告并忽略该检查的错误，继续生成文件。
+  * 如果只需要合并数据，也可以直接执行 `python3 merge_unihan.py`，跳过字符检查。
 * 进入 unihan 目录，执行 `make update` 命令可以更新最新的 Unihan 数据
 
 
